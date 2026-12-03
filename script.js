@@ -66,3 +66,14 @@ function deleteBook(index) {
     books.splice(index, 1);
     displayBooks();
 }
+function searchBooks() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let list = document.getElementById("bookList");
+  if (!list) return;
+  let items = list.children;
+  for (let i = 0; i < items.length; i++) {
+    let text = items[i].textContent.toLowerCase();
+    items[i].style.display = text.includes(input) ? "" : "none";
+  }
+
+
