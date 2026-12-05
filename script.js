@@ -39,7 +39,18 @@ function displayBooks(booksToShow = books) {
 
   booksToShow.forEach((book, index) => {
     const row = document.createElement("tr");
-    row.innerHTML = `<td>${index + 1}</td><td>${book.title}</td><td>${book.author}</td><td>${book.available ? "Available" : "Issued"}</td><td><button onclick="issueBook(${index})">Issue</button> <button onclick="returnBook(${index})">Return</button> <button onclick="deleteBook(${index})">Delete</button></td>`;
+    //row.innerHTML = `<td>${index + 1}</td><td>${book.title}</td><td>${book.author}</td><td>${book.available ? "Available" : "Issued"}</td><td><button onclick="issueBook(${index})">Issue</button> <button onclick="returnBook(${index})">Return</button></td> <td><button onclick="deleteBook(${index})">Delete</button></td>`;
+    row.innerHTML = `
+    <td>${index + 1}</td>
+    <td>${book.title}</td>
+    <td>${book.author}</td>
+    <td>${book.available ? "Available" : "Issued"}</td>
+    <td>
+        <button onclick="issueBook(${index})">Issue</button>
+        <button onclick="returnBook(${index})">Return</button>
+        <button onclick="deleteBook(${index})">Delete</button>
+    </td>
+`;
     bookList.appendChild(row);
   });
 
