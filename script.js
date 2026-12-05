@@ -23,7 +23,7 @@ function addBook() {
 function deleteBook(index) {
   alert("You are trying to delete a book!");
   if (index >= 0 && index < books.length) {
-    let deletingBookName = books[index].bookName;
+    let deletingBookName = books[index].title;
     books.splice(index, 1);
     alert("Deleted Book: " + deletingBookName);
 } else {
