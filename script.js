@@ -20,6 +20,17 @@ function addBook() {
   alert("Book Added!");
 }
 
+function deleteBook(index) {
+  if (index >= 0 && index < books.length) {
+    let deletedBook = books.splice(index, 1);
+    alert("Deleted Book:", deletedBook);
+} else {
+    alert("Invalid book index");
+}
+  localStorage.setItem("books", JSON.stringify(books));
+  displayBooks();
+}
+
 function displayBooks(booksToShow = books) {
   const bookList = document.getElementById("bookList");
   if (!bookList) return;
