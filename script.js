@@ -7,7 +7,7 @@ function addBook() {
   const author = authorInput.value.trim();
 
   if (!bookName || !author) {
-    alert("Book Name matthu Author eradu kodi!");
+    alert("Provide bookname and author details!");
     return;
   }
 
@@ -17,7 +17,7 @@ function addBook() {
   bookNameInput.value = "";
   authorInput.value = "";
   displayBooks();
-  alert("Book Add Aaythu!");
+  alert("Book Added!");
 }
 
 function displayBooks(booksToShow = books) {
