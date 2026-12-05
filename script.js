@@ -24,7 +24,7 @@ function deleteBook(index) {
     if (index >= 0 && index < books.length) {
         alert("You are trying to delete a book!");
         let deletingBookName = books[index].title;
-        alert("Deleted Book: " + deletingBookName);
+        alert("Deleted Book: " + ${deletingBookName});
         books.splice(index, 1);
         localStorage.setItem("books", JSON.stringify(books));
         displayBooks();
