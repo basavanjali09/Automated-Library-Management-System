@@ -21,16 +21,16 @@ function addBook() {
 }
 
 function deleteBook(index) {
-  alert("You are trying to delete a book!");
-  if (index >= 0 && index < books.length) {
-    let deletingBookName = books[index].title;
-    books.splice(index, 1);
-    alert("Deleted Book: " + deletingBookName);
-} else {
-    alert("Invalid book index");
-}
-  localStorage.setItem("books", JSON.stringify(books));
-  displayBooks();
+    if (index >= 0 && index < books.length) {
+        alert("You are trying to delete a book!");
+        let deletingBookName = books[index].title;
+        alert("Deleted Book: " + deletingBookName);
+        books.splice(index, 1);
+        localStorage.setItem("books", JSON.stringify(books));
+        displayBooks();
+    } else {
+        alert("Invalid book index");
+    }
 }
 
 function displayBooks(booksToShow = books) {
