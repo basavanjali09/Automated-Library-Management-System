@@ -41,3 +41,22 @@ The Automated Library Management System is a web-based application used to manag
 
 ## Conclusion
 This project makes library management easier, faster and more efficient through digital book records.
+
+## Docker Deployment
+
+This project supports Docker deployment.
+
+### Build Docker Image
+docker build -t library-management .
+
+### Run Container
+docker run -d -p 8080:80 library-management
+
+### Docker Compose
+docker compose up -d
+
+### Stop Container
+docker compose down
+
+Access the application at:
+http://localhost:8080
