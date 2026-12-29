@@ -1,0 +1,6 @@
+.git
+.github
+.vscode
+README.md
+*.pdf
+.DS_Store
