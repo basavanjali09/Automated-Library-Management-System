@@ -12,30 +12,35 @@ on:
       - main
       - master
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   check-project:
     name: Setup and Test Library Management Project
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Download project source code
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      # Step 2: Setup Node.js environment
       - name: Setup Node.js environment
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # Step 3: Check environment versions
       - name: Check Node.js version
         run: node --version
 
       - name: Check npm version
         run: npm --version
 
-      # Step 4: Check required project files
       - name: Check HTML file
         run: test -f index.html
 
@@ -45,10 +50,34 @@ jobs:
       - name: Check CSS file
         run: test -f style.css
 
-      # Step 5: Run automated JavaScript syntax test
       - name: Test JavaScript syntax
         run: node --check script.js
 
-      # Step 6: Display result
       - name: Display testing success message
         run: echo "All project checks and tests completed successfully!"
+
+  deploy:
+    name: Deploy Library Management System
+    needs: check-project
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
