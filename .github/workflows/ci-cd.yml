@@ -3,18 +3,32 @@ name: Library Management CI/CD
 
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
+
+  pull_request:
+    branches:
+      - main
+      - master
 
 jobs:
   check-project:
+    name: Check Library Management Project
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Check project files
-        run: |
-          test -f index.html
-          test -f script.js
-          test -f style.css
+      - name: Check index.html
+        run: test -f index.html
+
+      - name: Check script.js
+        run: test -f script.js
+
+      - name: Check style.css
+        run: test -f style.css
+
+      - name: Display success message
+        run: echo "Library Management Project files checked successfully!"
