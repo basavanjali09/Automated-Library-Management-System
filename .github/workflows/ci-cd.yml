@@ -14,21 +14,29 @@ on:
 
 jobs:
   check-project:
-    name: Check Library Management Project
+    name: Setup and Check Project Environment
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Check index.html
-        run: test -f index.html
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
-      - name: Check script.js
-        run: test -f script.js
+      - name: Check Node.js version
+        run: node --version
 
-      - name: Check style.css
-        run: test -f style.css
+      - name: Check npm version
+        run: npm --version
+
+      - name: Check project files
+        run: |
+          test -f index.html
+          test -f script.js
+          test -f style.css
 
       - name: Display success message
-        run: echo "Library Management Project files checked successfully!"
+        run: echo "Library Management Project environment setup completed successfully!"
